@@ -1,2 +1,11 @@
-<h1>説明文から正しい用語を選んでみよう</h1>
+<h1>次の説明文に合致する用語を選択肢の中から選んでみよう</h1>
 <h2>Q1</h2>
+<h3>【説明文】</h3>
+<p>
+<%= @term.description %>
+</p>
+<P>
+<% @choices.each do |choice| %>
+  <%= choice.term %>
+<% end %>
+</p>
