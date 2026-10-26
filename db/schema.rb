@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_25_112709) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_26_043537) do
   create_table "curriculum_terms", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "term_id", null: false
     t.bigint "curriculum_id", null: false
@@ -28,6 +28,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_25_112709) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "tag_terms", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "term_id", null: false
+    t.bigint "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tag_id"], name: "index_tag_terms_on_tag_id"
+    t.index ["term_id"], name: "index_tag_terms_on_term_id"
+  end
+
   create_table "tags", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -43,4 +52,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_25_112709) do
 
   add_foreign_key "curriculum_terms", "curriculums"
   add_foreign_key "curriculum_terms", "terms"
+  add_foreign_key "tag_terms", "tags"
+  add_foreign_key "tag_terms", "terms"
 end

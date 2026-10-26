@@ -35,11 +35,20 @@
 # )
 # end
 #↓curriculuとtermの中間テーブルの読み込み
+# require 'csv'
+
+# CSV.foreach(Rails.root.join('db', 'curriculmterms.csv'), headers: true) do |row|
+# CurriculumTerm.create!(
+# term_id: row['term_id'],
+# curriculum_id: row['curriculum_id']
+# )
+# end
+#↓tagとtermの中間テーブルの読み込み
 require 'csv'
 
-CSV.foreach(Rails.root.join('db', 'curriculmterms.csv'), headers: true) do |row|
-CurriculumTerm.create!(
+CSV.foreach(Rails.root.join('db', 'tagterm.csv'), headers: true) do |row|
+TagTerm.create!(
 term_id: row['term_id'],
-curriculum_id: row['curriculum_id']
+tag_id: row['tag_id']
 )
 end
