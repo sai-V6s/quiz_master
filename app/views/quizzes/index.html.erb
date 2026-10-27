@@ -4,8 +4,13 @@
 <p>
 <%= @term.description %>
 </p>
-<P>
+<div>
+<%= form_with url: "" do |form| %>
 <% @choices.each do |choice| %>
+<label class="block border p-4 rounded-lg">
+  <input type="radio" name="answer_id" value="<%= choice.id %>">
   <%= choice.term %>
+</label>
 <% end %>
-</p>
+<% end %>
+</div>
