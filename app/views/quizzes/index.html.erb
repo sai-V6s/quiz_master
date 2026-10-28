@@ -5,12 +5,13 @@
 <%= @term.description %>
 </p>
 <div>
-<%= form_with url: "" do |form| %>
+<%= form_with url: "/quizzes/answer" do |form| %>
 <% @choices.each do |choice| %>
 <label class="block border p-4 rounded-lg">
   <input type="radio" name="answer_id" value="<%= choice.id %>">
   <%= choice.term %>
 </label>
 <% end %>
+<%= form.submit "回答を送信" %>
 <% end %>
 </div>
