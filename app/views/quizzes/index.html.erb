@@ -1,11 +1,21 @@
 <h1>次の説明文に合致する用語を選択肢の中から選んでみよう</h1>
-<h2>Q1</h2>
+<h2>Q1</h2><br>
+
+<div>
+<% if @correct == true %>
+  <%= "正解!" %>
+<% elsif @correct == false %>
+  <%= "不正解..." %>
+<% end %>
+</div>
+
 <h3>【説明文】</h3>
 <p>
 <%= @term.description %>
-</p>
+</p><br>
+
 <div>
-<%= form_with url: "/quizzes/answer" do |form| %>
+<%= form_with url: "/quizzes/answer", data: { turbo: false } do |form| %>
 <% @choices.each do |choice| %>
 <label class="block border p-4 rounded-lg">
   <input type="radio" name="answer_id" value="<%= choice.id %>">
