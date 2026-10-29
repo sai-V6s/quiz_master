@@ -15,13 +15,20 @@
 </p><br>
 
 <div>
-<%= form_with url: "/quizzes/answer", data: { turbo: false } do |form| %>
-<% @choices.each do |choice| %>
-<label class="block border p-4 rounded-lg">
-  <input type="radio" name="answer_id" value="<%= choice.id %>">
-  <%= choice.term %>
-</label>
-<% end %>
-<%= form.submit "回答を送信" %>
+<%= form_with url: "/quizzes/answer", data: { turbo: false } do |form| %> <%# ルートで指定したアクションにフォームを飛ばしている %>
+  <% @choices.each do |choice| %> <%# 各選択肢を一つずつ抽出して、下に続く処理を全ての選択肢に反映させている %>
+  <label class="block border p-4 rounded-lg"> <%# フォントに関わる内容。Tailwind使用 %>
+    <input type="radio" name="answer_id" value="<%= choice.id %>">
+    <%= choice.term %>
+    <%# 各選択肢の横に正解の場合〇を不正解の場合×を表示させる処理 %>
+    <span>
+      <% if @correct != nil && choice.id == @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが一致した場合 %>
+      <%= "〇" %>
+      <% elsif @correct != nil && choice.id != @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが不一致の場合 %>
+      <%= "×" %>
+      <% end %>
+    </span>
+  </label>
+  <% end %>
 <% end %>
 </div>
