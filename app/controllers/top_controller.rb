@@ -2,11 +2,14 @@ class TopController < ApplicationController
     def index
     end
 
+#出題前にセッションをクリアするアクション
     def start_quiz
-        session[:question_number] = 1
-        session[:asked_ids] = []
-        #session:[correct_id] = 
-        #session:[choices_ids] =
+        session[:question_number] = 1#問題番号の初期化
+        session[:asked_ids] = []#出題された問題のIDを初期化
+
+        session.delete(:correct_id)#出題された正解となるレコードのIDを初期化
+        session.delete(:choices_ids)#出題時に提示されるすべての選択肢のIDを初期化
+
         redirect_to quizzes_path
     end
 end
