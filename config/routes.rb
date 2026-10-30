@@ -4,6 +4,9 @@ Rails.application.routes.draw do
   resources :quizzes
   #↓回答を受け付けるためのパスとルートを記述
   post "quizzes/answer", to: "quizzes#answer"
+  #↓次の問題へ遷移するアクションを実行するためのルート
+  post "quizzes/next", to: "quizzes#next"
+  
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

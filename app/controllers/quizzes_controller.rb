@@ -1,6 +1,8 @@
 class QuizzesController < ApplicationController
-
+#問題を表示するアクション
     def index
+        session[:question_number] ||= 1 #初回のみ問題番号を1で初期化。||=は左辺がnullの場合のみを表す
+        @question_number = session[:question_number] #問題番号をインスタンス変数に格納
         session[:asked_ids] ||= [] # 初回は空配列で初期化する
         @term = Term.where.not(id: session[:asked_ids]).order("RAND()").first#ランダムでtermテーブルから1件レコードを抽出(セッションに保存されたIDのものは避ける)
         choices = Term.where.not(id: @term.id).to_a.sample(3)#上記の抽出したレコードIDを持たないレコードを3件配列化して抽出
@@ -16,9 +18,18 @@ class QuizzesController < ApplicationController
         @correct = params[:answer_id].to_i == session[:correct_id] # セッションに保存していた正解と回答のIDを比較
         @term = Term.find(session[:correct_id])#問題文も表示させなおす必要があるため、セッションのidからレコードを特定している
         @choices = session[:choices_ids].map {|choice| Term.find(choice)}#セッションに保存されたIDからmapメソッドでDBを探索して問題を順番通りに復元している
-        
+        @question_number = session[:question_number]
+
         Rails.logger.debug(params[:answer_id])
         render :index
+    end
+
+#次の問題に進むアクション
+    def next
+        session[:question_number] += 1 #セッションに保存されている問題番号をインクリメント
+        @question_number = session[:question_number] #インクリメントした値をインスタンス変数に格納
+        
+        redirect_to quizzes_path#次の出題ページに遷移する
     end
 
 end

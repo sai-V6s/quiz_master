@@ -1,5 +1,7 @@
 <h1>次の説明文に合致する用語を選択肢の中から選んでみよう</h1>
-<h2>Q1</h2><br>
+<h2>
+<%= @question_number %>
+</h2><br>
 
 <div>
 <% if @correct == true %>
@@ -29,6 +31,20 @@
       <% end %>
     </span>
   </label>
+  <% end %>
+<% end %>
+</div>
+
+<div>
+<% if @correct != nil %>
+  <% if @question_number < 10 %>
+    <%= form_with url: "/quizzes/next", data: { turbo: false } do |form| %>
+      <%= form.submit"次の問題へ進む"%>
+    <% end %>
+  <% elsif @question_number >= 10 %>
+    <%= form_with url: "", data: { turbo: false } do |form| %>
+      <%= form.submit"結果をみる"%>
+    <% end %>
   <% end %>
 <% end %>
 </div>
