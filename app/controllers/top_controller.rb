@@ -7,6 +7,7 @@ class TopController < ApplicationController
         session[:question_number] = 1#問題番号の初期化
         session[:asked_ids] = []#出題された問題のIDを初期化
 
+        session.delete(:results)#すべての回答結果を初期化する
         session.delete(:correct_id)#出題された正解となるレコードのIDを初期化
         session.delete(:choices_ids)#出題時に提示されるすべての選択肢のIDを初期化
 
