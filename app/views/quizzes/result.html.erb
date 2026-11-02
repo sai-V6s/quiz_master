@@ -2,7 +2,7 @@
 
 <div>
 <%= "10問中#{@correct_count}問正解" %>
-</div>
+</div><br>
 
 <%# ↓各回答結果が保存された配列から各選択肢の用語を抽出している %>
 <div>
@@ -10,6 +10,11 @@
 
 <% @choices_term.each do |result| %> <%# @choices_termには各設問の回答情報が入っている。そこから設問を１つずつresultに代入して処理を記述 %>
     <h2><%= "#{question_number}問目" %></h2> <%# 問題数番号を表示 %>
+    <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1の要素番号を指定して、正誤判定を行う %>
+            <%= "正解" %>
+    <% else %>
+            <%= "不正解" %>
+    <% end %>
     <% result.each do |choice| %> <%# 抽出された各設問から更に各選択肢を1つずつ抽出して処理を記述 %>
     <label class="block border p-4 rounded-lg"> <%# レイアウトに関しての設定 %>
     <%= choice.term %> <%# 抽出された各選択肢の用語を表示 %>

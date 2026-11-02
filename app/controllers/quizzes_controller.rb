@@ -50,7 +50,7 @@ class QuizzesController < ApplicationController
             choices = result["choices_ids"].map do |choice_id|
                 Term.find(choice_id)
             end
-            @choices_term << choices#各設問のidの探索結果を配列に格納
+        @choices_term << choices#各設問のidの探索結果を配列に格納
         Rails.logger.debug(choices.inspect)
         end
         Rails.logger.debug(@choices_term.inspect)
