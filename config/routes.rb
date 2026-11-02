@@ -8,6 +8,8 @@ Rails.application.routes.draw do
   post "quizzes/answer", to: "quizzes#answer"
   #↓次の問題へ遷移するアクションを実行するためのルート
   post "quizzes/next", to: "quizzes#next"
+  #↓回答結果画面へ遷移するアクションを実行するためのルート
+  post "quizzes/result", to: "quizzes#result"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

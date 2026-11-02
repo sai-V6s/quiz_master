@@ -15,12 +15,20 @@ class QuizzesController < ApplicationController
 
 # 正誤判定を行うアクション
     def answer
+        session[:results] ||= [] #回答結果を格納する配列が未作成の場合のみ、空配列で初期化する
         @correct = params[:answer_id].to_i == session[:correct_id] # セッションに保存していた正解と回答のIDを比較
         @term = Term.find(session[:correct_id])#問題文も表示させなおす必要があるため、セッションのidからレコードを特定している
         @choices = session[:choices_ids].map {|choice| Term.find(choice)}#セッションに保存されたIDからmapメソッドでDBを探索して問題を順番通りに復元している
         @question_number = session[:question_number]
 
-        Rails.logger.debug(params[:answer_id])
+
+        session[:results]<<{
+            correct_id:session[:correct_id], #正解となる選択肢のID
+            answer_id:params[:answer_id].to_i, #ユーザーが選んだ回答のID
+            correct:@correct #正解/不正解の結果
+        }
+
+        Rails.logger.debug(session[:results].inspect)
         render :index
     end
 
@@ -30,6 +38,10 @@ class QuizzesController < ApplicationController
         @question_number = session[:question_number] #インクリメントした値をインスタンス変数に格納
         
         redirect_to quizzes_path#次の出題ページに遷移する
+    end
+
+#結果画面に進むためのアクション
+    def result
     end
 
 end
