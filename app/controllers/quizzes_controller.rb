@@ -18,14 +18,15 @@ class QuizzesController < ApplicationController
         session[:results] ||= [] #回答結果を格納する配列が未作成の場合のみ、空配列で初期化する
         @correct = params[:answer_id].to_i == session[:correct_id] # セッションに保存していた正解と回答のIDを比較
         @term = Term.find(session[:correct_id])#問題文も表示させなおす必要があるため、セッションのidからレコードを特定している
-        @choices = session[:choices_ids].map {|choice| Term.find(choice)}#セッションに保存されたIDからmapメソッドでDBを探索して問題を順番通りに復元している
+        @choices = session[:choices_ids].map {|choice| Term.find(choice)}#セッションに保存されたIDからmapメソッドでDBを探索して問題順通りにそれぞれのTermを取得しています。
         @question_number = session[:question_number]
 
-
+        #結果画面に正解不正解、選択肢、解答を表示させるために各情報を配列に詰めている
         session[:results]<<{
             correct_id:session[:correct_id], #正解となる選択肢のID
             answer_id:params[:answer_id].to_i, #ユーザーが選んだ回答のID
-            correct:@correct #正解/不正解の結果
+            correct:@correct, #正解/不正解の結果
+            choices_ids:session[:choices_ids]
         }
 
         Rails.logger.debug(session[:results].inspect)
@@ -42,6 +43,16 @@ class QuizzesController < ApplicationController
 
 #結果画面に進むためのアクション
     def result
+        @choices_term = []
+        @results = session[:results] #answerアクションで生成したセッションを変数に格納
+        @correct_count = @results.count{|result|result["correct"] == true}#正答数をカウントする変数にcorrectのtrueの数の値を格納
+        @results.each do |result|#各設問を抽出、設問のchoice_id部分だけを抽出、idを使用してDBを探索して結果を配列に格納
+            choices = result["choices_ids"].map do |choice_id|
+                Term.find(choice_id)
+            end
+            @choices_term << choices#各設問のidの探索結果を配列に格納
+        Rails.logger.debug(choices.inspect)
+        end
+        Rails.logger.debug(@choices_term.inspect)
     end
-
 end

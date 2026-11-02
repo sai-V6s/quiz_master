@@ -1,0 +1,21 @@
+<h1>回答結果</h1><br>
+
+<div>
+<%= "10問中#{@correct_count}問正解" %>
+</div>
+
+<%# ↓各回答結果が保存された配列から各選択肢の用語を抽出している %>
+<div>
+<% question_number = 1 %> <%# 問題数番号を表示するための変数 %>
+
+<% @choices_term.each do |result| %> <%# @choices_termには各設問の回答情報が入っている。そこから設問を１つずつresultに代入して処理を記述 %>
+    <h2><%= "#{question_number}問目" %></h2> <%# 問題数番号を表示 %>
+    <% result.each do |choice| %> <%# 抽出された各設問から更に各選択肢を1つずつ抽出して処理を記述 %>
+    <label class="block border p-4 rounded-lg"> <%# レイアウトに関しての設定 %>
+    <%= choice.term %> <%# 抽出された各選択肢の用語を表示 %>
+    <%= choice.description %> <%# 抽出された各選択肢の説明文を表示 %>
+    </label>
+    <% end %>
+    <% question_number += 1 %> <%# 問題数番号をインクリメント %>
+<% end %>
+</div>
