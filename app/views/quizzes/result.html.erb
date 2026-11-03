@@ -31,6 +31,10 @@
         <%= curriculum.curriculum_name %>
         <%= curriculum.task_name %>
     <% end %>
+    <br>
+    <% choice.tags.each do |tag| %>
+        <%= tag.name %>
+    <% end %>
     </label>
     <% end %>
     <% question_number += 1 %> <%# 問題数番号をインクリメント %>
