@@ -6,6 +6,7 @@ class TopController < ApplicationController
     def start_quiz
         session[:question_number] = 1#問題番号の初期化
         session[:asked_ids] = []#出題された問題のIDを初期化
+        session[:answered] = false#現在の問題に回答済みかどうかを管理するフラグをoffにする
 
         session.delete(:results)#すべての回答結果を初期化する
         session.delete(:correct_id)#出題された正解となるレコードのIDを初期化

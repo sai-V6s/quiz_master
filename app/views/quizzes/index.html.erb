@@ -22,7 +22,8 @@
 <%= form_with url: "/quizzes/answer", data: { turbo: false } do |form| %> <%# ルートで指定したアクションにフォームを飛ばしている %>
   <% @choices.each do |choice| %> <%# 各選択肢を一つずつ抽出して、下に続く処理を全ての選択肢に反映させている %>
   <label class="block border p-4 rounded-lg"> <%# フォントに関わる内容。Tailwind使用 %>
-    <input type="radio" name="answer_id" value="<%= choice.id %>">
+    <input type="radio" name="answer_id" value="<%= choice.id %>"
+    <%= "disabled" if @correct != nil %>> <%# 回答後にラジオボタンを無効化している %>
     <%= choice.term %>
     <%# 各選択肢の横に正解の場合〇を不正解の場合×を表示させる処理 %>
     <span>

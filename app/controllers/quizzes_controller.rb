@@ -15,6 +15,7 @@ class QuizzesController < ApplicationController
 
 # 正誤判定を行うアクション
     def answer
+    unless session[:answered] == true#回答済みフラグがon(true)でないならば↓を実行
         session[:results] ||= [] #回答結果を格納する配列が未作成の場合のみ、空配列で初期化する
         @correct = params[:answer_id].to_i == session[:correct_id] # セッションに保存していた正解と回答のIDを比較
         @term = Term.find(session[:correct_id])#問題文も表示させなおす必要があるため、セッションのidからレコードを特定している
@@ -30,11 +31,14 @@ class QuizzesController < ApplicationController
         }
 
         Rails.logger.debug(session[:results].inspect)
+        session[:answered] = true#回答済みフラグをonにする
         render :index
+    end
     end
 
 #次の問題に進むアクション
     def next
+        session[:answered] = false#次の問題に進むため、回答済みフラグをoffにする
         session[:question_number] += 1 #セッションに保存されている問題番号をインクリメント
         @question_number = session[:question_number] #インクリメントした値をインスタンス変数に格納
         
