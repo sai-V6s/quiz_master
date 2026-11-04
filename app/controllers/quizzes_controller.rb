@@ -33,6 +33,14 @@ class QuizzesController < ApplicationController
         Rails.logger.debug(session[:results].inspect)
         session[:answered] = true#回答済みフラグをonにする
         render :index
+    else#もし回答済みフラグがonなのにリクエストがあった場合現在表示している画面をそのまま再表示させる処理分岐
+        result = session[:results][session[:question_number] - 1]#resultに現在の問題情報(正解不正解、選択肢、解答)を格納している
+        @correct = result["correct"]#↑でresultに保存したcorrectの情報を@correctに格納している
+        @term = Term.find(result["correct_id"])#↑でresultに保存してあるcorrect_idを用いてdbを探索して用語を抽出している
+        @choices = result["choices_ids"].map{|choice| Term.find(choice)}#↑でresultに保存している4つの選択肢のidを用いてdbを探索、抽出して配列として再構築している
+        @question_number = session[:question_number]#セッションの設問番号を格納している。
+
+        render :index
     end
     end
 
