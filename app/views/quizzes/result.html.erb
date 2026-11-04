@@ -1,4 +1,7 @@
-<h1>回答結果</h1><br>
+<div class="flex justify-between">
+  <h1>回答結果</h1>
+  <%= link_to "トップページに戻る", root_path %>
+</div>
 
 <div>
 <%= "10問中#{@correct_count}問正解" %>
@@ -39,4 +42,7 @@
     <% end %>
     <% question_number += 1 %> <%# 問題数番号をインクリメント %>
 <% end %>
+</div>
+<div class="flex justify-end">
+<%= link_to "トップページに戻る", root_path %>
 </div>
