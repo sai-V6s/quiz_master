@@ -30,7 +30,6 @@ class ReversesController < ApplicationController
             choices_ids:session[:choices_ids]
         }
 
-        Rails.logger.debug(session[:results].inspect)
         session[:answered] = true#回答済みフラグをonにする
         render :index
     else#もし回答済みフラグがonなのにリクエストがあった場合現在表示している画面をそのまま再表示させる処理分岐
@@ -63,8 +62,6 @@ class ReversesController < ApplicationController
                 Term.find(choice_id)
             end
         @choices_term << choices#各設問のidの探索結果を配列に格納
-        Rails.logger.debug(choices.inspect)
         end
-        Rails.logger.debug(@choices_term.inspect)
     end
 end

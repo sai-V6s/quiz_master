@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+.background {
+  background-image: url("background_01.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.title-logo {
+    height: auto;
+    display: block;
+    position: relative;
+    top: -180px;
+    margin: 0 auto 30px;
+}
+
+.board {
+  width: 980px;
+  aspect-ratio: 981 / 768;
+
+  background-image: url("board.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  margin: -450 auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
