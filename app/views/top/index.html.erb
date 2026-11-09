@@ -1,15 +1,42 @@
 <title>Quiz_Master</title>
-<%= image_tag "title.png",class:"title-logo" %>
 
-<div class="board">
-<h2>4択問題に挑戦してみましょう。
-<br>(カリキュラム内の入門ステップまでを対象としています。)</h2>
+<div class="top-page">
 
-<div>
- <%= button_to "説明文から用語を選ぶ" ,terms_path , method: :get %>
-</div>
+    <!-- タイトルロゴ -->
+    <%= image_tag "title.png",class:"title-logo" %>
 
-<div>
- <%= button_to "用語から説明文を選ぶ" ,descriptions_path , method: :get %>
-</div>
+    <!-- 木の掲示板 -->
+    <div class="board">
+
+        <!-- 台紙 -->
+        <div class="paper">
+
+            <div class="paper-content" >
+
+                <h2 class="main-message">
+                    2種類の4択問題に挑戦してみましょう！
+                </h2>
+                <p class="sub-message">
+                    (カリキュラム内の入門ステップまでを対象としております)
+                </p>
+
+                <!-- ボタン -->
+                    <div class="button-area">
+
+                        <%= link_to terms_path do %>
+                            <%= image_tag "button_01.png", class: "menu-button" %>
+                        <% end %>
+
+                        <%= link_to descriptions_path do %>
+                            <%= image_tag "button_02.png", class: "menu-button" %>
+                        <% end %>
+
+                    </div>
+
+            </div>
+        
+        </div>
+    
+    </div>
+
 </div>
