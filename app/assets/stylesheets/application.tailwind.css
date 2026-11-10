@@ -114,6 +114,42 @@
   padding: 30px 20px;
 }
 
+/* 設問番号の木の板 */
+.question-number {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-220%);
+}
+
+/* 木の板の画像 */
+.question-number img {
+  width: 330px;
+  height: auto;
+  display: block;
+}
+
+/* 木の板の上に重ねる文字 */
+.question-number span {
+  color: #faff00;
+    text-shadow:
+    -5px -5px 0 black,
+     5px -5px 0 black,
+    -5px  5px 0 black,
+     5px  5px 0 black,
+     0   -5px 0 black,
+     0    5px 0 black,
+    -5px  0   0 black,
+     5px  0   0 black;
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: 95px;
+  font-weight: bold;
+}
+
 .start-board{
   width: 1450px;
   aspect-ratio: 981 / 768;
@@ -248,3 +284,5 @@
   height: auto;
   margin-left: -100px;
 }
+
+/*******↑↑スタートメニュー↑↑*******/
