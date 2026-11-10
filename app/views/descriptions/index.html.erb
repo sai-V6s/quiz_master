@@ -1,8 +1,36 @@
-<h1>次の用語に合致する説明文を選択肢の中から選んでみよう</h1>
-<h2>例</h2>
-<div>
-<%= button_to "モード選択画面に戻る" ,root_path ,method: :get%>
-</div>
-<div>
-<%= link_to "START"  ,top_start_path(mode: "reverse") ,method: :get%>
+<div class="start-page">
+
+    <!-- 木の掲示板 -->
+    <div class="start-board">
+
+        <!-- 紙 -->
+        <div class="start-paper">
+            <div class="mode-header">
+                <%= image_tag "mode_02.png", class: "mode-label" %>
+                <h1>
+                <span class="first-line">表示された用語の</span>
+                <span class="second-line">説明文を選ぶモードです</span>
+                </h1>
+            </div>
+            <h2>例</h2>
+
+
+            <!-- ボタン -->
+            <div class="start-button-area">            
+                <div>
+                    <%= link_to root_path, class:"navigation-button back-button" do%>
+                        <%= image_tag "arrow_r.png",class:"arrow-r-button" %>
+                        <%= image_tag "top_button.png", class: "top-button" %>
+                    <% end %>
+                </div>
+                <div>
+                    <%= link_to top_start_path(mode: "reverse"), class:"navigation-button" do%>
+                        <%= image_tag "START.png", class: "start-button" %>
+                        <%= image_tag "arrow.png",class:"arrow-button" %>
+                    <% end %>
+                </div>
+            </div>
+
+        </div>
+    </div>
 </div>
