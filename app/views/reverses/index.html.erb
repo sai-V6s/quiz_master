@@ -1,4 +1,20 @@
-<h1>次の用語に合致する説明文を選択肢の中から選んでみよう</h1>
+<div class="start-page">
+    <!-- 設問番号が表示される木の板 -->
+    <div class="question-number">
+        <%= image_tag "question_number.png" %>
+        <span>Q <%= @question_number %></span>
+    </div>
+  <!-- 木の掲示板 -->
+  <div class="start-board">
+    <!-- 紙 -->
+    <div class="start-paper">
+      <div class="question-header">
+        <%= image_tag "mode_01.png", class: "question-label" %>
+        <h1>
+        次の用語に合致する説明文を選択肢の中から選んで下さい
+        </h1>
+        </div>
+
 <h2>
 <%= "Q" %>
 <%= @question_number %>
@@ -51,4 +67,8 @@
     <% end %>
   <% end %>
 <% end %>
+</div>
+</div>
+</div>
+</div>
 </div>
