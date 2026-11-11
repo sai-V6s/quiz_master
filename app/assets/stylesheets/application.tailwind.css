@@ -176,18 +176,15 @@
 .start-paper {
   width: 100%;
   height: 78%;
-
   position: relative;
   background-image: url("paper.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   transform: translateY(105px);
 }
 
@@ -329,4 +326,58 @@
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.question-content {
+  width: 90%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.choice-area {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+}
+
+.choice-box {
+  width: 100%;
+  min-width: 0;
+  height: 90px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 10px 20px;
+  border: 2px solid #333;
+  border-radius: 12px;
+  background-color: #d9d9d9;
+
+  font-size: 22px;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.question-term,
+.question-description {
+  width: 90%;
+  margin: 15px auto;
+  overflow-wrap: anywhere;
+}
+
+.question-term p,
+.question-description p {
+  font-size: 25px;
+  line-height: 1.5;
+  white-space: normal;
 }

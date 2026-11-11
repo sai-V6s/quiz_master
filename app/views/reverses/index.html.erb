@@ -15,11 +15,6 @@
         </h1>
         </div>
 
-<h2>
-<%= "Q" %>
-<%= @question_number %>
-</h2><br>
-
 <div>
 <% if @correct == true %>
   <%= "正解!" %>
@@ -28,30 +23,38 @@
 <% end %>
 </div>
 
-<h3>【用語】</h3>
-<p>
-<%= @term.term %>
-</p><br>
 
-<%# 選択肢を表示して、ボタン押下で回答を飛ばし結果を出力する部分 %>
-<div>
-<%= form_with url: "/reverses/answer", data: { turbo: false } do |form| %> <%# ルートで指定したアクションにフォームを飛ばしている %>
-  <% @choices.each do |choice| %> <%# 各選択肢を一つずつ抽出して、下に続く処理を全ての選択肢に反映させている %>
-  <label class="block border p-4 rounded-lg"> <%# フォントに関わる内容。Tailwind使用 %>
-    <input type="radio" name="answer_id" value="<%= choice.id %>"
-    <%= "disabled" if @correct != nil %>> <%# 回答後にラジオボタンを無効化している %>
-    <%= choice.description %>
-    <%# 各選択肢の横に正解の場合〇を不正解の場合×を表示させる処理 %>
-    <span>
-      <% if @correct != nil && choice.id == @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが一致した場合 %>
-      <%= "〇" %>
-      <% elsif @correct != nil && choice.id != @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが不一致の場合 %>
-      <%= "×" %>
-      <% end %>
-    </span>
-  </label>
-  <% end %>
-<% end %>
+
+<!-- 問題文と選択肢をまとめる親要素 -->
+<div class="question-content">
+  <!-- 説明文 -->
+  <div class="question-term">
+    <h3>【用語】</h3>
+    <p>
+    <%= @term.term %>
+    </p><br>
+  </div>
+  <!-- 選択肢 -->
+  <%# 選択肢を表示して、ボタン押下で回答を飛ばし結果を出力する部分 %>
+  <div class="choice-area">
+    <%= form_with url: "/reverses/answer", data: { turbo: false } do |form| %> <%# ルートで指定したアクションにフォームを飛ばしている %>
+    <% @choices.each do |choice| %> <%# 各選択肢を一つずつ抽出して、下に続く処理を全ての選択肢に反映させている %>
+      <label class="choice-box"> <%# フォントに関わる内容。Tailwind使用 %>
+        <input type="radio" name="answer_id" value="<%= choice.id %>"
+        <%= "disabled" if @correct != nil %>> <%# 回答後にラジオボタンを無効化している %>
+          <%= choice.description %>
+          <%# 各選択肢の横に正解の場合〇を不正解の場合×を表示させる処理 %>
+          <span>
+            <% if @correct != nil && choice.id == @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが一致した場合 %>
+              <%= "〇" %>
+            <% elsif @correct != nil && choice.id != @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが不一致の場合 %>
+              <%= "×" %>
+            <% end %>
+          </span>
+      </label>
+        <% end %>
+    <% end %>
+  </div>
 </div>
 
 <%# 次の問題へ進むのボタンを表示させる機能 %>
