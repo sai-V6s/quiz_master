@@ -44,11 +44,11 @@
 # )
 # end
 #↓tagとtermの中間テーブルの読み込み
-require 'csv'
+# require 'csv'
 
-CSV.foreach(Rails.root.join('db', 'tagterm.csv'), headers: true) do |row|
-TagTerm.create!(
-term_id: row['term_id'],
-tag_id: row['tag_id']
-)
-end
+# CSV.foreach(Rails.root.join('db', 'tagterm.csv'), headers: true) do |row|
+# TagTerm.create!(
+# term_id: row['term_id'],
+# tag_id: row['tag_id']
+# )
+# end

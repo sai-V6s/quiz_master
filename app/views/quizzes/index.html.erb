@@ -39,7 +39,7 @@
   <div class="choice-area">
     <%= form_with url: "/quizzes/answer", data: { turbo: false } do |form| %> <%# ルートで指定したアクションにフォームを飛ばしている %>
     <% @choices.each do |choice| %> <%# 各選択肢を一つずつ抽出して、下に続く処理を全ての選択肢に反映させている %>
-      <label class="choice-box"> <%# フォントに関わる内容。Tailwind使用 %>
+      <label class="choice-box choice-box-normal"> <%# フォントに関わる内容。Tailwind使用 %>
         <input type="radio" name="answer_id" value="<%= choice.id %>"
         <%= "disabled" if @correct != nil %>> <%# 回答後にラジオボタンを無効化している %>
           <%= choice.term %>

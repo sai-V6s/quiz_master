@@ -290,42 +290,44 @@
 /*モード画像と説明文の親クラス*/
 .question-header {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 40px;
+  left: 65px;
 
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   gap: 20px;
+
   width: 95%;
 }
 
 /* モード表示画像 */
 .question-label {
-  position: absolute;
-  top: 60px;
-  left: 85px;
+  position: static;
   width: 300px;
   height: auto;
-  z-index: 1;
+  flex-shrink: 0;
+  transform: translate(-10px,-30px);
 }
 
 /*<h1>タグの説明文*/
 .question-header h1 {
-  position: absolute;
-  top: 230px;
-  left: 50%;
-  transform: translate(-50%, -130px);
+  position: static;
+  transform: none;
 
-  width: 95%;
+  flex: 1;
+  min-width: 0;
   height: 100px;
-  font-size: 35px;
+  margin: 0;
+
+  font-size: 28px;
   font-weight: bold;
   text-align: center;
 
   display: flex;
   justify-content: center;
   align-items: center;
+  transform: translate(-45px,-30px);
 }
 
 .question-content {
@@ -344,6 +346,12 @@
   flex-direction: column;
   align-items: stretch;
   gap: 15px;
+}
+
+.choice-area form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .choice-box {
@@ -368,16 +376,74 @@
   overflow-wrap: anywhere;
 }
 
-.question-term,
-.question-description {
-  width: 90%;
-  margin: 15px auto;
-  overflow-wrap: anywhere;
+/* 通常モード：中央揃え */
+.choice-box-normal {
+  justify-content: center;
+  text-align: center;
 }
 
-.question-term p,
+/* Reverseモード：左揃え */
+.choice-box-reverse {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* 説明文・用語の表示領域 */
+.question-term,
+.question-description {
+  width: 100%;
+  height: 160px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+/* 【説明文】・【用語】 */
+.question-description h3,
+.question-term h3 {
+  width: 100%;
+  height: 35px;
+  flex-shrink: 0;
+
+  margin: 0;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+  transform: translateY(10px);
+}
+
+/* 説明文の本文 */
 .question-description p {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+
+  margin: 10px 0 0;
+
   font-size: 25px;
   line-height: 1.5;
-  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+/*用語の本文*/
+.question-term p {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+
+  margin: 10px 0 0;
+
+  font-size: 25px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+  overflow: visible;
 }
