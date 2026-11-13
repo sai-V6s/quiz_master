@@ -354,12 +354,14 @@
   gap: 8px;
 }
 
+/*選択肢にまつわるプロパティ*/
 .choice-box {
   width: 100%;
   min-width: 0;
   height: 90px;
   box-sizing: border-box;
   flex-shrink: 0;
+  cursor: pointer;
 
   display: flex;
   justify-content: center;
@@ -375,6 +377,7 @@
   text-align: center;
   overflow-wrap: anywhere;
   transform: translateY(0px);
+  position: relative;
 }
 
 /* 通常モード：中央揃え */
@@ -387,6 +390,28 @@
 .choice-box-reverse {
   justify-content: flex-start;
   text-align: left;
+}
+
+/*選択肢の〇×画像のグループ*/
+.choice-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+/*選択肢の〇×画像*/
+.choice-circle,
+.choice-cross {
+  width: 70px;
+  height: auto;
+  opacity: 0.6;
+}
+
+/*選択肢のラジオボタン(丸い部分を非表示にしている)*/
+.choice-box input[type="radio"] {
+  display: none;
 }
 
 /* 説明文・用語の表示領域 */
@@ -450,6 +475,7 @@
   overflow: visible;
 }
 
+/*next、resultボタン*/
 .next-button,
 .result-button {
   width: 200px;
@@ -457,7 +483,7 @@
   object-fit: contain;
   cursor: pointer;
 
-  transform: translateY(30px);
+  transform: translateY(20px);
 }
 
 /* 矢印画像 */
@@ -465,9 +491,10 @@
   width: 130px;
   height: auto;
   margin-left: -50px;
-  transform: translateY(30px);
+  transform: translateY(20px);
 }
 
+/*矢印とnext、resultボタンのグループ*/
 .navigation-button-group {
   position: absolute;
   bottom: 25px;
@@ -478,6 +505,7 @@
   gap: 0px;
 }
 
+/*〇×画像のグループ*/
 .result-mark {
   position: absolute;
   top: 0;
@@ -486,10 +514,12 @@
   z-index: 2;
   pointer-events: none;
 }
-
+/*〇×画像*/
 .result-circle,
 .result-cross {
-  width: 100px;
+  width: 160px;
   height: auto;
   opacity: 0.6;
 }
+
+/********↑↑出題画面↑↑***********/
