@@ -16,18 +16,18 @@
         </h1>
         </div>
 
-<div>
-<% if @correct == true %>
-  <%= "正解!" %>
-<% elsif @correct == false %>
-  <%= "不正解..." %>
-<% end %>
-</div>
-
 <!-- 問題文と選択肢をまとめる親要素 -->
 <div class="question-content">
   <!-- 説明文 -->
   <div class="question-description">
+      <!-- 正誤判定 -->  
+        <div class="result-mark">
+          <% if @correct == true %>
+            <%= image_tag "circle_02.png", class: "result-circle" %>
+          <% elsif @correct == false %>
+            <%= image_tag "cross.png", class: "result-cross" %>
+          <% end %>
+        </div>
     <h3>【説明文】</h3>
     <p>
     <%= @term.description %>
@@ -35,7 +35,7 @@
   </div>
 
   <!-- 選択肢 -->
-  <%# 選択肢を表示して、ボタン押下で回答を飛ばし結果を出力する部分 %>
+  <!-- 選択肢を表示して、ボタン押下で回答を飛ばし結果を出力する部分 -->
   <div class="choice-area">
     <%= form_with url: "/quizzes/answer", data: { turbo: false } do |form| %> <%# ルートで指定したアクションにフォームを飛ばしている %>
     <% @choices.each do |choice| %> <%# 各選択肢を一つずつ抽出して、下に続く処理を全ての選択肢に反映させている %>
@@ -57,17 +57,23 @@
   </div>
 </div>
 
-<%# 次の問題へ進むのボタンを表示させる機能 %>
+<!-- 次の問題へ進むのボタンを表示させる機能 -->
 <div>
 <% if @correct != nil %>
   <% if @question_number < 10 %>
     <%= form_with url: "/quizzes/next", data: { turbo: false } do |form| %>
-      <%= form.submit"次の問題へ進む"%>
-    <% end %>
+      <div class="navigation-button-group">
+        <%= image_submit_tag"next_button.png",class: "next-button"%>
+        <%= image_submit_tag"arrow.png", class: "next-arrow" %>
+      </div>
+        <% end %>
   <% elsif @question_number >= 10 %>
     <%= form_with url: "/quizzes/result", data: { turbo: false } do |form| %>
-      <%= form.submit"結果をみる"%>
-    <% end %>
+      <div class="navigation-button-group">
+        <%= image_submit_tag"result_button.png",class: "result-button"%>
+        <%= image_submit_tag "arrow.png", class: "next-arrow" %>
+      </div>
+      <% end %>
   <% end %>
 <% end %>
 </div>
