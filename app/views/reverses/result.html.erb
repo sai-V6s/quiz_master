@@ -17,45 +17,58 @@
 </div>
 
 <%# ↓各回答結果が保存された配列から各選択肢の用語を抽出している %>
-<div>
-<% question_number = 1 %> <%# 問題数番号を表示するための変数 %>
-<% @choices_term.each do |result| %> <%# @choices_termには各設問の回答情報が入っている。そこから設問を１つずつresultに代入して処理を記述 %>
-    <details>
-    <summary>
-    <h2><%= "#{question_number}問目" %> <%# 問題数番号を表示 %>
-    <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1の要素番号を指定して、正誤判定を行う %>
-        <%= "　正解　" %>
-    <% else %>
-        <%= "　不正解" %>
+<div class="result-list">
+    <% question_number = 1 %> <%# 問題数番号を表示するための変数 %>
+    
+    <% @choices_term.each do |result| %> <%# @choices_termには各設問の回答情報が入っている。そこから設問を１つずつresultに代入して処理を記述 %>
+        <details>
+            <summary class="result-summary">
+                <span class="result-question-number">
+                    <%= "#{question_number}問目" %> <%# 問題数番号を表示 %>
+                </span>    
+                
+                <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1の要素番号を指定して、正誤判定を行う %>
+                    <span class="question-correct">  正解  </span>
+                <% else %>
+                    <span class="question-incorrect">  不正解</span>
+                <% end %>
+            </summary>
+
+            <div class="result-detail">
+                <% result.each do |choice| %> <%# 抽出された各設問から更に各選択肢を1つずつ抽出して処理を記述 %>
+                    <label class="block border p-4 rounded-lg"> <%# レイアウトに関しての設定 %>
+                        <%= choice.term %> <%# 抽出された各選択肢の用語を表示 %>  
+                        <%= choice.description %> <%# 抽出された各選択肢の説明文を表示 %>    
+    
+                        <% if choice.id == @results[question_number - 1]["correct_id"] %> <%# 選択肢のidと正解のidが一致していれば〇、異なれば× %>
+                            <%= "〇" %>
+                        <% else %>
+                            <%= "×" %>
+                        <% end %>
+    
+                        <br>
+    
+                        <%# ↓各選択肢の持つカリキュラム(アソシエーションによってアクセス可能となっている)外部テーブルの値を表示 %>
+                        <% choice.curriculums.each do |curriculum| %> <%# 選択肢のカリキュラムテーブルを抽出して、該当のカラムを呼び出している %>
+                            <%= curriculum.course %>
+                            <%= curriculum.curriculum_name %>
+                            <%= curriculum.task_name %>
+                        <% end %>
+    
+                        <br>
+    
+                        <% choice.tags.each do |tag| %>
+                            <%= tag.name %>
+                        <% end %>
+                    </label>
+                <% end %>
+            </div>
+        </details>
+    
+        <% question_number += 1 %> <%# 問題数番号をインクリメント %>
     <% end %>
-    </h2>
-    </summary>
-    <% result.each do |choice| %> <%# 抽出された各設問から更に各選択肢を1つずつ抽出して処理を記述 %>
-    <label class="block border p-4 rounded-lg"> <%# レイアウトに関しての設定 %>
-    <%= choice.term %> <%# 抽出された各選択肢の用語を表示 %>  
-    <%= choice.description %> <%# 抽出された各選択肢の説明文を表示 %>    
-    <% if choice.id == @results[question_number - 1]["correct_id"] %> <%# 選択肢のidと正解のidが一致していれば〇、異なれば× %>
-        <%= "〇" %>
-    <% else %>
-        <%= "×" %>
-    <% end %>
-    <br>
-    <%# ↓各選択肢の持つカリキュラム(アソシエーションによってアクセス可能となっている)外部テーブルの値を表示 %>
-    <% choice.curriculums.each do |curriculum| %> <%# 選択肢のカリキュラムテーブルを抽出して、該当のカラムを呼び出している %>
-        <%= curriculum.course %>
-        <%= curriculum.curriculum_name %>
-        <%= curriculum.task_name %>
-    <% end %>
-    <br>
-    <% choice.tags.each do |tag| %>
-        <%= tag.name %>
-    <% end %>
-    </label>
-    <% end %>
-    </details>
-    <% question_number += 1 %> <%# 問題数番号をインクリメント %>
-<% end %>
 </div>
+
 <div class="flex justify-end">
   <%= link_to root_path, class: "result-top-link" do%>
     <%= image_tag "result_top_button.png", class: "result-top-button-under" %>

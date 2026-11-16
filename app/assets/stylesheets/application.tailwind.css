@@ -613,6 +613,7 @@
   top: 7.5%;
 }
 
+
 details summary {
   list-style: none;
   display: flex;
@@ -636,11 +637,17 @@ details[open] summary::after {
   content: "▼";
 }
 
-/*各設問*/
-.result-answer{
-  font-size: 35px;       /* 文字サイズ */
-  font-weight: bold;     /* 太字 */
-  color: #333;           /* 文字色 */
-  text-align: left;
-  transform: translateX(60);
+.question-number {
+  font-size: 30px;
+  font-weight: bold;
+  color: #333;
 }
+
+.question-correct {
+  color: red;
+}
+
+.question-incorrect {
+  color: blue;
+}
+
