@@ -1,16 +1,20 @@
 <div class="result-page">
 <div class="result-board">
-<div class="result-paper">
+<div class="result-paper"></div>
 
+<div class="result-contents">
 
-<div class="flex justify-between">
-  <h1>回答結果</h1>
-  <%= link_to "トップページに戻る", root_path %>
+<div class="result-header">
+  <%= image_tag "answer_result.png", class: "answer-result" %>
+  
+  <div class="result-score">
+  <%= "#{@correct_count}/10 正解"  %>
+  </div><br>
+
+  <%= link_to root_path, class: "result-top-link" do%>
+    <%= image_tag "result_top_button.png", class: "result-top-button" %>
+  <% end %>
 </div>
-
-<div>
-<%= "10問中#{@correct_count}問正解" %>
-</div><br>
 
 <%# ↓各回答結果が保存された配列から各選択肢の用語を抽出している %>
 <div>
@@ -20,9 +24,9 @@
     <summary>
     <h2><%= "#{question_number}問目" %> <%# 問題数番号を表示 %>
     <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1の要素番号を指定して、正誤判定を行う %>
-        <%= "正解" %>
+        <%= "　正解　" %>
     <% else %>
-        <%= "不正解" %>
+        <%= "　不正解" %>
     <% end %>
     </h2>
     </summary>
@@ -53,8 +57,11 @@
 <% end %>
 </div>
 <div class="flex justify-end">
-<%= link_to "トップページに戻る", root_path %>
+  <%= link_to root_path, class: "result-top-link" do%>
+    <%= image_tag "result_top_button.png", class: "result-top-button-under" %>
+  <% end %>
 </div>
+
 </div>
 </div>
 </div>

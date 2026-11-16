@@ -64,4 +64,41 @@ class QuizzesController < ApplicationController
         @choices_term << choices#各設問のidの探索結果を配列に格納
         end
     end
+
+#プレビュー用アクション
+def result_preview
+    # プレビュー用にDBから用語を4件取得
+    term_ids = Term.order(:id).limit(4).pluck(:id)
+
+    # 用語が4件未満の場合は確認できないため、エラーにする
+    raise "プレビューにはTermが4件以上必要です" if term_ids.length < 4
+
+    # 表示確認用の仮データを10問分作成
+    @results = 10.times.map do |index|
+        choices_ids = term_ids.rotate(index % term_ids.length)
+
+        {
+            "choices_ids" => choices_ids,
+            "correct" => index.even?,
+            "correct_id" => choices_ids[index % choices_ids.length]
+        }
+    end
+
+    # 正答数を集計
+    @correct_count = @results.count { |result| result["correct"] == true }
+
+    # choices_idsに対応するTermを取得
+    terms_by_id = Term.includes(:curriculums, :tags)
+                      .where(id: @results.flat_map { |result| result["choices_ids"] })
+                      .index_by(&:id)
+
+    # 結果画面で使用する配列を作成
+    @choices_term = @results.map do |result|
+        result["choices_ids"].map { |id| terms_by_id.fetch(id) }
+    end
+
+    # 既存のresult.html.erbを表示
+    render :result
+end
+
 end

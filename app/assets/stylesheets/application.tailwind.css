@@ -524,8 +524,9 @@
 
 /********↑↑出題画面↑↑***********/
 /********↓↓結果画面↓↓**********/
+/* 木枠 */
 .result-board {
-  width: 927px;
+  width: 1200px;
   aspect-ratio: 927 / 725;
 
   background-image: url("result_board.png");
@@ -534,28 +535,90 @@
   background-position: center;
 
   margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+  position: relative;
 }
 
+/* 台紙の背景 */
 .result-paper {
-  width: 90%;
-  height: 90%;
+  position: absolute;
+
+  width: 96%;
+  height: 85%;
+
+  top: 7.5%;
+  left: 2%;
 
   background-image: url("paper.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
+  transform: translateY(-15px);
 }
 
+/* ロゴとトップへ戻るボタンの配置 */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/*回答結果ロゴ*/
+.answer-result {
+  width: 20%;
+  height: auto;
+  transform: translate(40px, 10px);
+}
+
+/* トップへ戻るリンク */
+.result-top-link {
+  display: block;
+  width: 30%;
+}
+
+/* トップへ戻るボタン */
+.result-top-button {
+  display: block;
+  width: 80%;
+  height: auto;
+  transform: translate(50px, 8px);
+}
+/*画面下部のトップへ戻るボタン*/
+.result-top-button-under {
+  display: block;
+  width: 80%;
+  height: auto;
+  transform: translate(50px, 0px);
+}
+
+/*正答数表示*/
+.result-score {
+  font-size: 65px;       /* 文字サイズ */
+  font-weight: bold;     /* 太字 */
+  color: #333;           /* 文字色 */
+  text-align: center;    /* 文字の配置 */
+  transform: translate(90px, 10px);
+}
+
+/*各コンテンツのグループ*/
+.result-contents {
+  position: relative;
+  z-index: 1;
+
+  width: 96%;
+  height: 85%;
+
+  margin: 0 auto;
+  top: 7.5%;
+}
 
 details summary {
   list-style: none;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: left;
-  cursor: pointer;
+  cursor: default;
 }
 
 details summary::-webkit-details-marker {
@@ -563,11 +626,21 @@ details summary::-webkit-details-marker {
 }
 
 details summary::after {
-  content: "▼";
+  content: "▶";
   display: block;
-  margin-top: 5px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+/*展開時*/
+details[open] summary::after {
+  content: "▼";
 }
 
-details[open] summary::after {
-  content: "▲";
+/*各設問*/
+.result-answer{
+  font-size: 35px;       /* 文字サイズ */
+  font-weight: bold;     /* 太字 */
+  color: #333;           /* 文字色 */
+  text-align: left;
+  transform: translateX(60);
 }
