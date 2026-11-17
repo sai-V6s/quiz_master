@@ -36,7 +36,10 @@
 
             <div class="result-detail">
                 <% result.each do |choice| %> <%# 抽出された各設問から更に各選択肢を1つずつ抽出して処理を記述 %>
-                    <label class="block border p-4 rounded-lg"> <%# レイアウトに関しての設定 %>
+                    <table class="result-table"> <%# レイアウトに関しての設定 %>
+                        <tbody><%# 1行目：用語・説明文・正誤マーク %>
+                        <tr>
+                        <td>
                         <%= choice.term %> <%# 抽出された各選択肢の用語を表示 %>  
                         <%= choice.description %> <%# 抽出された各選択肢の説明文を表示 %>    
     
@@ -45,22 +48,34 @@
                         <% else %>
                             <%= "×" %>
                         <% end %>
-    
-                        <br>
-    
-                        <%# ↓各選択肢の持つカリキュラム(アソシエーションによってアクセス可能となっている)外部テーブルの値を表示 %>
+                        </td>
+                        </tr>
+
+                        <%# ↓2行目各選択肢の持つカリキュラム(アソシエーションによってアクセス可能となっている)外部テーブルの値を表示 %>
+                        <tr>
+                        <td>
+                        登場カリキュラム：
+
                         <% choice.curriculums.each do |curriculum| %> <%# 選択肢のカリキュラムテーブルを抽出して、該当のカラムを呼び出している %>
                             <%= curriculum.course %>
                             <%= curriculum.curriculum_name %>
                             <%= curriculum.task_name %>
                         <% end %>
+                        </td>
+                        </tr>
     
-                        <br>
-    
+                        <%# 3行目：技術タグ %>
+                        <tr>
+                        <td>
+                        技術タグ：
+
                         <% choice.tags.each do |tag| %>
                             <%= tag.name %>
                         <% end %>
-                    </label>
+                        </td>
+                        </tr>
+                        </tbody>
+                    </table>
                 <% end %>
             </div>
         </details>
