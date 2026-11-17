@@ -568,7 +568,7 @@
 .answer-result {
   width: 20%;
   height: auto;
-  transform: translate(40px, 10px);
+  transform: translate(40px, 0px);
 }
 
 /* トップへ戻るリンク */
@@ -582,7 +582,7 @@
   display: block;
   width: 80%;
   height: auto;
-  transform: translate(50px, 8px);
+  transform: translate(50px, -2px);
 }
 /*画面下部のトップへ戻るボタン*/
 .result-top-button-under {
@@ -598,7 +598,7 @@
   font-weight: bold;     /* 太字 */
   color: #333;           /* 文字色 */
   text-align: center;    /* 文字の配置 */
-  transform: translate(90px, 10px);
+  transform: translate(90px, 0px);
 }
 
 /*各コンテンツのグループ*/
@@ -613,6 +613,12 @@
   top: 7.5%;
 }
 
+/*各設問～▶までのグループ*/
+.result-summary{
+  font-size: 40px;
+  font-weight: bold;
+  transform: translate(60px, 10px);
+}
 
 details summary {
   list-style: none;
@@ -631,10 +637,12 @@ details summary::after {
   display: block;
   margin-left: 10px;
   cursor: pointer;
+  color: #727070;
 }
 /*展開時*/
 details[open] summary::after {
   content: "▼";
+  color: #727070;
 }
 
 .question-number {

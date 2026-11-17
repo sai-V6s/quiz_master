@@ -28,9 +28,9 @@
                 </span>
                 
                 <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1の要素番号を指定して、正誤判定を行う %>
-                    <span class="question-correct">  正解  </span>
+                    <span class="question-correct">　正解　　</span>
                 <% else %>
-                    <span class="question-incorrect">  不正解 </span>
+                    <span class="question-incorrect">　不正解　</span>
                 <% end %>
             </summary>
 
