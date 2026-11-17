@@ -662,6 +662,7 @@ details[open] summary::after {
 /*******↑↑結果画面↑↑*********/
 /*******↓↓結果画面（展開部分）↓↓*******/
 
+/*背景の緑枠*/
 .result-detail {
   width: 88%;
   background-color: #d9f4cd;
@@ -670,6 +671,7 @@ details[open] summary::after {
   padding: 20px 0;
 }
 
+/*テーブル全体*/
 .result-table {
   width: 90%;
   border-collapse: collapse;
@@ -684,4 +686,20 @@ details[open] summary::after {
 .result-table td {
   border: 2px solid #333;
   padding: 12px;
+}
+/*テーブルの1行目*/
+.result-term-cell {
+  position: relative;
+}
+
+/*テーブル内の〇×マーク*/
+.result-question-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: auto;
+  opacity: 0.6;
+  pointer-events: none;
 }

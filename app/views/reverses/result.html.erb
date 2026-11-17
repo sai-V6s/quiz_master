@@ -39,14 +39,14 @@
                     <table class="result-table"> <%# レイアウトに関しての設定 %>
                         <tbody><%# 1行目：用語・説明文・正誤マーク %>
                         <tr>
-                        <td>
+                        <td class="result-term-cell">
                         <%= choice.term %> <%# 抽出された各選択肢の用語を表示 %>  
                         <%= choice.description %> <%# 抽出された各選択肢の説明文を表示 %>    
     
                         <% if choice.id == @results[question_number - 1]["correct_id"] %> <%# 選択肢のidと正解のidが一致していれば〇、異なれば× %>
-                            <%= "〇" %>
+                            <%= image_tag "circle_02.png",class:"result-question-mark" %>
                         <% else %>
-                            <%= "×" %>
+                            <%= image_tag "cross.png",class:"result-question-mark" %>
                         <% end %>
                         </td>
                         </tr>
@@ -70,7 +70,7 @@
                         <tr>
                         <td>
                         技術タグ：
-                        
+
                         <% choice.tags.each do |tag| %>
                             <%= tag.name %>
                         <% end %>
