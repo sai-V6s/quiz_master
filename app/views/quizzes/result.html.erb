@@ -1,104 +1,105 @@
 <div class="result-page">
-<div class="result-board">
-<div class="result-paper"></div>
+    <div class="result-board">
+        <div class="result-paper">
+        </div>
 
-<div class="result-contents">
+        <div class="result-contents">
 
-<div class="result-header">
-  <%= image_tag "answer_result.png", class: "answer-result" %>
+            <div class="result-header">
+                <%= image_tag "answer_result.png", class: "answer-result" %>
   
-  <div class="result-score">
-  <%= "#{@correct_count}/10 正解" %>
-  </div><br>
+                <div class="result-score">
+                    <%= "#{@correct_count}/10 正解" %>
+                </div><br>
 
-  <%= link_to root_path, class: "result-top-link" do%>
-    <%= image_tag "result_top_button.png", class: "result-top-button" %>
-  <% end %>
-</div>
-
-<%# ↓各回答結果が保存された配列から各選択肢の用語を抽出している %>
-<div class="result-list">
-    <% question_number = 1 %> <%# 問題数番号を表示するための変数 %>
-    
-    <% @choices_term.each do |result| %> <%# @choices_termには各設問の回答情報が入っている。そこから設問を１つずつresultに代入して処理を記述 %>
-        <details>
-            <summary class="result-summary">
-                <span class="result-question-number">
-                    <%= "#{question_number}問目" %> <%# 問題数番号を表示 %>
-                </span>
-                
-                <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1の要素番号を指定して、正誤判定を行う %>
-                    <span class="question-correct">　正解　　</span>
-                <% else %>
-                    <span class="question-incorrect">　不正解　</span>
-                <% end %>
-            </summary>
-
-            <div class="result-detail">
-                <% result.each do |choice| %> <%# 抽出された各設問から更に各選択肢を1つずつ抽出して処理を記述 %>
-                    <table class="result-table"> <%# レイアウトに関しての設定 %>
-                        <tbody><%# 1行目：用語・説明文・正誤マーク %>
-                        <tr>
-                        <td class="result-term-cell">
-                        <%= choice.term %> <%# 抽出された各選択肢の用語を表示 %>  
-                        <%= "：" %>
-                        <%= choice.description %> <%# 抽出された各選択肢の説明文を表示 %>    
-    
-                        <% if choice.id == @results[question_number - 1]["correct_id"] %> <%# 選択肢のidと正解のidが一致していれば〇、異なれば× %>
-                            <%= image_tag "circle_02.png",class:"result-question-mark" %>
-                        <% else %>
-                            <%= image_tag "cross.png",class:"result-question-mark" %>
-                        <% end %>
-                        </td>
-                        </tr>
-
-                        <%# ↓2行目各選択肢の持つカリキュラム(アソシエーションによってアクセス可能となっている)外部テーブルの値を表示 %>
-                        <tr>
-                        <td>
-                        登場カリキュラム：
-
-                        <span class="result-pill-list">
-                        <% choice.curriculums.each do |curriculum| %> <%# 選択肢のカリキュラムテーブルを抽出して、該当のカラムを呼び出している %>
-                            <span class="result-curriculum">
-                            <%= curriculum.course %>
-                            <%= curriculum.curriculum_name %>
-                            <%= curriculum.task_name %>
-                            </span>
-                        <% end %>
-                        </span>
-                        </td>
-                        </tr>
-    
-                        <%# 3行目：技術タグ %>
-                        <tr>
-                        <td>
-                        技術タグ：
-
-                        <span class="result-pill-list">
-                        <% choice.tags.each do |tag| %>
-                            <span class="result-tag">
-                            <%= tag.name %>
-                            </span>
-                        <% end %>
-                        </span>
-                        </td>
-                        </tr>
-                        </tbody>
-                    </table>
+                <%= link_to root_path, class: "result-top-link" do%>
+                    <%= image_tag "result_top_button.png", class: "result-top-button" %>
                 <% end %>
             </div>
-        </details>
 
-        <% question_number += 1 %> <%# 問題数番号をインクリメント %>
-    <% end %>
-</div>
+                <%# ↓各回答結果が保存された配列から各選択肢の用語を抽出している %>
+                <div class="result-list">
+                    <% question_number = 1 %> <%# 問題数番号を表示するための変数 %>
+    
+                    <% @choices_term.each do |result| %> <%# @choices_termには各設問の回答情報が入っている。そこから設問を１つずつresultに代入して処理を記述 %>
+                        <details>
+                            <summary class="result-summary">
+                                <span class="result-question-number">
+                                    <%= "#{question_number}問目" %> <%# 問題数番号を表示 %>
+                                </span>
+                
+                                <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1の要素番号を指定して、正誤判定を行う %>
+                                    <span class="question-correct">　正解　　</span>
+                                <% else %>
+                                    <span class="question-incorrect">　不正解　</span>
+                                <% end %>
+                            </summary>
 
-<div class="flex justify-end">
-  <%= link_to root_path, class: "result-top-link" do%>
-    <%= image_tag "result_top_button.png", class: "result-top-button-under" %>
-  <% end %>
-</div>
+                            <div class="result-detail">
+                                <% result.each do |choice| %> <%# 抽出された各設問から更に各選択肢を1つずつ抽出して処理を記述 %>
+                                    <table class="result-table"> <%# レイアウトに関しての設定 %>
+                                        <tbody><%# 1行目：用語・説明文・正誤マーク %>
+                                            <tr>
+                                                <td class="result-term-cell">
+                                                    <%= choice.term %> <%# 抽出された各選択肢の用語を表示 %>  
+                                                    <%= "：" %>
+                                                    <%= choice.description %> <%# 抽出された各選択肢の説明文を表示 %>    
+    
+                                                    <% if choice.id == @results[question_number - 1]["correct_id"] %> <%# 選択肢のidと正解のidが一致していれば〇、異なれば× %>
+                                                        <%= image_tag "circle_02.png",class:"result-question-mark" %>
+                                                    <% else %>
+                                                        <%= image_tag "cross.png",class:"result-question-mark" %>
+                                                    <% end %>
+                                                </td>
+                                            </tr>
 
-</div>
-</div>
+                                            <%# ↓2行目各選択肢の持つカリキュラム(アソシエーションによってアクセス可能となっている)外部テーブルの値を表示 %>
+                                            <tr>
+                                                <td>
+                                                    登場カリキュラム：
+
+                                                    <span class="result-pill-list">
+                                                        <% choice.curriculums.each do |curriculum| %> <%# 選択肢のカリキュラムテーブルを抽出して、該当のカラムを呼び出している %>
+                                                            <span class="result-curriculum">
+                                                                <%= curriculum.course %>
+                                                                <%= curriculum.curriculum_name %>
+                                                                <%= curriculum.task_name %>
+                                                            </span>
+                                                        <% end %>
+                                                    </span>
+                                                </td>
+                                            </tr>
+    
+                                            <%# 3行目：技術タグ %>
+                                            <tr>
+                                                <td>
+                                                    技術タグ：
+
+                                                    <span class="result-pill-list">
+                                                        <% choice.tags.each do |tag| %>
+                                                            <span class="result-tag">
+                                                                <%= tag.name %>
+                                                            </span>
+                                                        <% end %>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                <% end %>
+                            </div>
+                        </details>
+
+                        <% question_number += 1 %> <%# 問題数番号をインクリメント %>
+                    <% end %>
+                </div>
+
+            <div class="flex justify-end">
+                <%= link_to root_path, class: "result-top-link" do%>
+                    <%= image_tag "result_top_button.png", class: "result-top-button-under" %>
+                <% end %>
+            </div>
+
+        </div>
+    </div>
 </div>

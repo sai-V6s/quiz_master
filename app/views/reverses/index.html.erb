@@ -1,79 +1,88 @@
 <div class="start-page">
-    <!-- 設問番号が表示される木の板 -->
-    <div class="question-number">
-        <%= image_tag "question_number.png" %>
-        <span>Q <%= @question_number %></span>
-    </div>
+  
+  <!-- 設問番号が表示される木の板 -->
+  <div class="question-number">
+    <%= image_tag "question_number.png" %>
+    <span>Q <%= @question_number %></span>
+  </div>
+
   <!-- 木の掲示板 -->
   <div class="start-board">
     <!-- 紙 -->
     <div class="start-paper">
+      <!-- モード画像と説明文 -->
       <div class="question-header">
         <%= image_tag "mode_01.png", class: "question-label" %>
         <h1>
         次の用語に合致する説明文を選択肢の中から選んで下さい
         </h1>
+      </div>
+
+      <!-- 問題文と選択肢をまとめる親要素 -->
+      <div class="question-content">
+        <!-- 説明文 -->
+        <div class="question-term">
+          <!-- 正誤判定 -->  
+          <div class="result-mark">
+            <% if @correct == true %>
+              <%= image_tag "circle_02.png", class: "result-circle" %>
+            <% elsif @correct == false %>
+              <%= image_tag "cross.png", class: "result-cross" %>
+            <% end %>
+          </div>
+          <h3>【用語】</h3>
+          <p>
+          <%= @term.term %>
+          </p><br>
         </div>
 
-<!-- 問題文と選択肢をまとめる親要素 -->
-<div class="question-content">
-  <!-- 説明文 -->
-  <div class="question-term">
-      <!-- 正誤判定 -->  
-        <div class="result-mark">
-          <% if @correct == true %>
-            <%= image_tag "circle_02.png", class: "result-circle" %>
-          <% elsif @correct == false %>
-            <%= image_tag "cross.png", class: "result-cross" %>
+        <!-- 選択肢 -->
+        <!-- 選択肢を表示して、ボタン押下で回答を飛ばし結果を出力する部分 -->
+        <div class="choice-area">
+          <%= form_with url: "/reverses/answer", data: { turbo: false } do |form| %> <%# ルートで指定したアクションにフォームを飛ばしている %>
+            <% @choices.each do |choice| %> <%# 各選択肢を一つずつ抽出して、下に続く処理を全ての選択肢に反映させている %>
+              <label class="choice-box choice-box-reverse"> <%# フォントに関わる内容。Tailwind使用 %>
+                <input type="radio" name="answer_id" value="<%= choice.id %>"
+                <%= "disabled" if @correct != nil %>> <%# 回答後にラジオボタンを無効化している %>
+                <%= choice.description %> <%# ここで選択肢の説明文を表示 %>
+                <%# 各選択肢の横に正解の場合〇を不正解の場合×を表示させる処理 %>
+                <span class="choice-mark">
+                  <% if @correct != nil && choice.id == @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが一致した場合 %>
+                    <%= image_tag "circle_02.png",class: "choice-circle" %>
+                  <% elsif @correct != nil && choice.id != @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが不一致の場合 %>
+                    <%= image_tag "cross.png",class: "choice-cross" %>
+                  <% end %>
+                </span>
+              </label>
+            <% end %>
           <% end %>
         </div>
-    <h3>【用語】</h3>
-    <p>
-    <%= @term.term %>
-    </p><br>
-  </div>
-  <!-- 選択肢 -->
-  <!-- 選択肢を表示して、ボタン押下で回答を飛ばし結果を出力する部分 -->
-  <div class="choice-area">
-    <%= form_with url: "/reverses/answer", data: { turbo: false } do |form| %> <%# ルートで指定したアクションにフォームを飛ばしている %>
-    <% @choices.each do |choice| %> <%# 各選択肢を一つずつ抽出して、下に続く処理を全ての選択肢に反映させている %>
-      <label class="choice-box choice-box-reverse"> <%# フォントに関わる内容。Tailwind使用 %>
-        <input type="radio" name="answer_id" value="<%= choice.id %>"
-        <%= "disabled" if @correct != nil %>> <%# 回答後にラジオボタンを無効化している %>
-          <%= choice.description %> <%# ここで選択肢の説明文を表示 %>
-          <%# 各選択肢の横に正解の場合〇を不正解の場合×を表示させる処理 %>
-          <span class="choice-mark">
-            <% if @correct != nil && choice.id == @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが一致した場合 %>
-              <%= image_tag "circle_02.png",class: "choice-circle" %>
-            <% elsif @correct != nil && choice.id != @term.id %> <%# 回答済みかつ、選択肢のidと正解の用語のidが不一致の場合 %>
-              <%= image_tag "cross.png",class: "choice-cross" %>
-            <% end %>
-          </span>
-      </label>
-        <% end %>
-    <% end %>
-  </div>
-</div>
+      </div>
 
-<!-- 次の問題へ進むのボタンを表示させる機能 -->
-<div>
-<% if @correct != nil %>
-  <% if @question_number < 10 %>
-    <%= form_with url: "/reverses/next", data: { turbo: false } do |form| %>
-    <div class="navigation-button-group">  
-      <%= image_submit_tag"next_button.png",class: "next-button"%>
-      <%= image_submit_tag "arrow.png", class: "next-arrow" %>
-    <% end %>
-  <% elsif @question_number >= 10 %>
-    <%= form_with url: "/reverses/result", data: { turbo: false } do |form| %>
-    <div class="navigation-button-group">  
-      <%= image_submit_tag"result_button.png",class: "result-button"%>
-      <%= image_submit_tag "arrow.png", class: "next-arrow" %>
-    <% end %>
-  <% end %>
-<% end %>
-</div>
-</div>
-</div>
-</div>
+      <!-- 次の問題へ進むのボタンを表示させる機能 -->
+      <div>
+        <% if @correct != nil %>
+          <% if @question_number < 10 %>
+            <%= form_with url: "/reverses/next", data: { turbo: false } do |form| %>
+              <div class="navigation-button-group">  
+                <%= image_submit_tag"next_button.png",class: "next-button"%>
+                <%= image_submit_tag "arrow.png", class: "next-arrow" %>
+              </div>
+            <% end %>
+          <% elsif @question_number >= 10 %>
+            <%= form_with url: "/reverses/result", data: { turbo: false } do |form| %>
+              <div class="navigation-button-group">  
+                <%= image_submit_tag"result_button.png",class: "result-button"%>
+                <%= image_submit_tag "arrow.png", class: "next-arrow" %>
+              </div>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+
+
+    </div>
+
+  </div>
+
 </div>
