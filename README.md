@@ -1,24 +1,24 @@
 # README
+# Quiz_Master-技術用語4択クイズアプリ  
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+アプリ作成の背景  
+学習中にインプット中心の学習となってしまい、隙間時間でも気軽にアウトプットできるようなアプリがあれば知識の定着に役立つと考えたため。  
 
-Things you may want to cover:
+想定しているユーザー  
+自分と同じように学習中のアウトプットに困っている方。  
 
-* Ruby version
+主な機能  
+下記の2つのクイズモードから選択して遊ぶことができる。  
+・用語から適切な説明文を選択するモード  
+・説明文から用語から選択するモード  
+・回答結果から使用されている技術や他の選択肢の回答が閲覧でき復習できる。  
 
-* System dependencies
+使用技術  
+・フレームワーク：Ruby on Rails(ver.8.1.4)  
+・DB：MySQL  
+・ライブラリ：Tailwind  
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+今後追加予定の機能
+・ログイン機能  
+・ログインによるマイページから過去の回答状況を閲覧できるようにする。  
+・レスポンシブデザイン

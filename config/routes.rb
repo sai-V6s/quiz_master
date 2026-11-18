@@ -1,8 +1,4 @@
 Rails.application.routes.draw do
-  #プレビュー用のルート
-  if Rails.env.development?
-  get "quizzes/result_preview", to: "quizzes#result_preview"
-  end
   root 'top#index'
   #↓topコントローラのstartアクションを実行するためのルート
   get "top/start" , to: "top#start_quiz"
@@ -36,7 +32,5 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-
-
 
 end
