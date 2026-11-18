@@ -527,7 +527,10 @@
 /* 木枠 */
 .result-board {
   width: 1200px;
-  aspect-ratio: 927 / 725;
+  min-height: 945px;
+  box-sizing: border-box;
+
+  padding: 90px 0;
 
   background-image: url("result_board.png");
   background-size: 100% 100%;
@@ -535,25 +538,26 @@
   background-position: center;
 
   margin: 0 auto;
-
   position: relative;
+
 }
 
 /* 台紙の背景 */
 .result-paper {
   position: absolute;
 
+  z-index: 0;
   width: 96%;
-  height: 85%;
-
-  top: 7.5%;
+  top: 75px;
+  bottom: 30px;
   left: 2%;
+  border-radius: 6%;
 
-  background-image: url("paper.png");
-  background-size: 100% 100%;
+  background-image: url("paper_trimming.png");
+  background-size: 95% 120%;
   background-repeat: no-repeat;
   background-position: center;
-  transform: translateY(-15px);
+
 }
 
 /* ロゴとトップへ戻るボタンの配置 */
@@ -589,7 +593,7 @@
   display: block;
   width: 80%;
   height: auto;
-  transform: translate(50px, 0px);
+  transform: translate(50px, 40px);
 }
 
 /*正答数表示*/
@@ -607,10 +611,9 @@
   z-index: 1;
 
   width: 96%;
-  height: 85%;
 
   margin: 0 auto;
-  top: 7.5%;
+
 }
 
 /*各設問～▶までのグループ*/
@@ -677,6 +680,7 @@ details[open] summary::after {
   border-collapse: collapse;
   border: 2px solid #333;
   margin: 0 auto 16px;
+  font-weight: bold;
 }
 
 .result-table:last-child {
@@ -702,4 +706,29 @@ details[open] summary::after {
   height: auto;
   opacity: 0.6;
   pointer-events: none;
+}
+
+/* 楕円を並べる領域 */
+.result-pill-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  vertical-align: middle;
+}
+
+/* カリキュラム名 */
+.result-curriculum {
+  display: inline-block;
+  background-color: #b4b4b4;
+  border-radius: 9999px;
+  padding: 4px 14px;
+  color: #ff751f;
+}
+
+/* 技術タグ */
+.result-tag {
+  display: inline-block;
+  background-color: #b4b4b4;
+  border-radius: 9999px;
+  padding: 4px 14px;
 }
