@@ -233,6 +233,26 @@
   transform: translateX(90px);
 }
 
+/*sample画像イメージ背景*/
+.sample-background {
+  background-color: #000;
+  padding: 20px;
+  text-align: center;
+  border-radius: 15px;
+  
+  width: 75%;
+  margin: 0 auto;
+
+  transform: translate(0px, 140px);
+}
+/*sample画像*/
+.sample-image {
+  display: block;
+  width: 98%;
+  height: auto;
+  margin: 0 auto;
+}
+
 /*トップへ戻るとSTARTボタン*/
 .start-button-area {
   width: 100%;
@@ -732,3 +752,5 @@ details[open] summary::after {
   border-radius: 9999px;
   padding: 4px 14px;
 }
+
+/******↑↑結果画面（展開部分）********/
