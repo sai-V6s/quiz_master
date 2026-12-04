@@ -85,12 +85,6 @@
   transform: translateY(-110px);
 }
 
-/* 補足メッセージ */
-.sub-message {
-  font-size: 22pt;
-  margin-top: -40;
-  transform: translateY(-110px);
-}
 
 .button-area {
   display: flex;
