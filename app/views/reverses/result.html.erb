@@ -55,23 +55,6 @@
 
                                             <br>
     
-                                            <%# ↓2行目各選択肢の持つカリキュラム(アソシエーションによってアクセス可能となっている)外部テーブルの値を表示 %>
-                                            <tr>
-                                                <td>
-                                                    登場カリキュラム：
-
-                                                    <span class="result-pill-list">
-                                                        <% choice.curriculums.each do |curriculum| %> <%# 選択肢のカリキュラムテーブルを抽出して、該当のカラムを呼び出している %>
-                                                            <span class="result-curriculum">
-                                                                <%= curriculum.course %>
-                                                                <%= curriculum.curriculum_name %>
-                                                                <%= curriculum.task_name %>
-                                                            </span>
-                                                        <% end %>
-                                                    </span>
-                                                </td>
-                                            </tr>
-    
                                             <%# 3行目：技術タグ %>
                                             <tr>
                                                 <td>

@@ -28,7 +28,7 @@
                                     <%= "#{question_number}問目" %> <%# 問題数番号を表示 %>
                                 </span>
                 
-                                <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1の要素番号を指定して、正誤判定を行う %>
+                                <% if @results[question_number - 1]["correct"] == true %> <%# @resultsには各設問の回答内容および正誤が配列で格納されている。その中から問題番号-1(要素数は0からのため)の要素番号を指定して、正誤判定を行う %>
                                     <span class="question-correct">　正解　　</span>
                                 <% else %>
                                     <span class="question-incorrect">　不正解　</span>
@@ -50,23 +50,6 @@
                                                     <% else %>
                                                         <%= image_tag "cross.png",class:"result-question-mark" %>
                                                     <% end %>
-                                                </td>
-                                            </tr>
-
-                                            <%# ↓2行目各選択肢の持つカリキュラム(アソシエーションによってアクセス可能となっている)外部テーブルの値を表示 %>
-                                            <tr>
-                                                <td>
-                                                    登場カリキュラム：
-
-                                                    <span class="result-pill-list">
-                                                        <% choice.curriculums.each do |curriculum| %> <%# 選択肢のカリキュラムテーブルを抽出して、該当のカラムを呼び出している %>
-                                                            <span class="result-curriculum">
-                                                                <%= curriculum.course %>
-                                                                <%= curriculum.curriculum_name %>
-                                                                <%= curriculum.task_name %>
-                                                            </span>
-                                                        <% end %>
-                                                    </span>
                                                 </td>
                                             </tr>
     
