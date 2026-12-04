@@ -7,16 +7,7 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-#↓curriculumsテーブルの読み込み
-# require 'csv'
 
-# CSV.foreach(Rails.root.join('db', 'curriculums.csv'), headers: true) do |row|
-# Curriculum.create!(
-# curriculum_name: row['curriculum_name'],
-# task_name: row['task_name'],
-# course: row['course']
-# )
-# end
 #↓termsテーブルの読み込み
 # require 'csv'
 
@@ -34,15 +25,7 @@
 # name: row['name'],
 # )
 # end
-#↓curriculuとtermの中間テーブルの読み込み
-# require 'csv'
 
-# CSV.foreach(Rails.root.join('db', 'curriculmterms.csv'), headers: true) do |row|
-# CurriculumTerm.create!(
-# term_id: row['term_id'],
-# curriculum_id: row['curriculum_id']
-# )
-# end
 #↓tagとtermの中間テーブルの読み込み
 # require 'csv'
 
