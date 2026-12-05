@@ -27,12 +27,9 @@
 ・ライブラリ：Tailwind  
 
 ## 画面イメージ  
-トップ画面  
-![トップ画面sc](../quiz_master/app/assets/images/スクリーンショット_Top画面.png)  
-回答画面  
-![回答画面](../quiz_master/app/assets/images/スクリーンショット_回答画面.png)  
-結果画面  
-![結果画面](../quiz_master/app/assets/images/スクリーンショット_結果画面.png)  
+トップ画面![トップ画面sc](app/assets/images/スクリーンショット_Top画面.png)
+回答画面![回答画面](app/assets/images/スクリーンショット_回答画面.png)
+結果画面![結果画面](app/assets/images/スクリーンショット_結果画面.png)  
 
 ## ER図
 
