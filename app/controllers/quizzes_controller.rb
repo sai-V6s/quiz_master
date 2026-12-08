@@ -4,7 +4,7 @@ class QuizzesController < ApplicationController
         session[:question_number] ||= 1 #初回のみ問題番号を1で初期化。||=は左辺がnullの場合のみを表す
         @question_number = session[:question_number] #問題番号をインスタンス変数に格納
         session[:asked_ids] ||= [] # 初回は空配列で初期化する
-        @term = Term.where.not(id: session[:asked_ids]).order("RAND()").first#ランダムでtermテーブルから1件レコードを抽出(セッションに保存されたIDのものは避ける)
+        @term = Term.where.not(id: session[:asked_ids]).order(Arel.sql("RANDOM()")).first#ランダムでtermテーブルから1件レコードを抽出(セッションに保存されたIDのものは避ける)
         choices = Term.where.not(id: @term.id).to_a.sample(3)#上記の抽出したレコードIDを持たないレコードを3件配列化して抽出
         @choices = ([@term] + choices).shuffle#1件のレコードを配列化して3件と結合させシャッフルする
         

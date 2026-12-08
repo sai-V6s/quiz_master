@@ -47,7 +47,7 @@ services:
     ports:
       - "5000:3000"
     depends_on:
-      db:
+      postgres:
         condition: service_healthy
 volumes:
   mysql_data:
