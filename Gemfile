@@ -5,7 +5,8 @@ gem "rails", "~> 8.1.4"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use mysql as the database for Active Record
-gem "mysql2", "~> 0.5"
+#デプロイに伴いDBをpostgreSQLに変更
+#gem "mysql2", "~> 0.5"
 
 gem "pg"
 
